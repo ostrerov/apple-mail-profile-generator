@@ -1,0 +1,11 @@
+{
+    "mcpServers": {
+        "laravel-boost": {
+            "command": "/Users/infatacher/Library/Application Support/Herd/bin/php84",
+            "args": [
+                "/Volumes/PData/Development/Wizard/MPG/artisan",
+                "boost:mcp"
+            ]
+        }
+    }
+}
