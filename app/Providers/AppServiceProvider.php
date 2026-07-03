@@ -2,6 +2,9 @@
 
 namespace App\Providers;
 
+use App\Support\MailServer;
+use App\Support\MailServerRegistry;
+use Illuminate\Support\Facades\Route;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -19,6 +22,8 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        //
+        Route::bind('server', function (string $value): MailServer {
+            return app(MailServerRegistry::class)->find($value) ?? abort(404);
+        });
     }
 }
